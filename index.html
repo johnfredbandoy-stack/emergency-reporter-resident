@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barangay Emergency Report System | Resident Portal</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<main id="authPage" class="auth-container">
+  <section class="auth-card">
+    <div class="auth-brand">🚨</div>
+    <h1>Resident Sign In</h1>
+    <p class="auth-subtitle">Sign in to submit and identify your emergency reports.</p>
+    <form id="residentAuthForm">
+      <label for="authEmail">Email Address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="Enter your email address" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Enter your password" required>
+      <p id="authMessage" class="form-message" role="status"></p>
+      <button id="authSubmitBtn" type="submit">Login</button>
+    </form>
+    <button id="googleSignInBtn" class="google-auth-btn" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
+    <div class="auth-links">
+      <button id="toggleAuthModeBtn" type="button">Create an account</button>
+      <button id="forgotPasswordBtn" type="button">Forgot password?</button>
+    </div>
+    <p class="auth-privacy-note">Use an email address you control. Email confirmation may be required before your account can sign in.</p>
+  </section>
+</main>
+<main id="homePage" class="home-container" hidden>
+  <header class="home-header">
+    <div class="header-logo"><span>🚨</span><h2>Barangay Emergency Report System</h2></div>
+    <div class="header-actions"><span>Welcome, <strong id="residentName">Resident</strong></span>
+      <button id="residentLogoutBtn" type="button" class="secondary-btn">Sign out</button></div>
+  </header>
+  <section class="resident-welcome">
+    <h1>Community Emergency Reporting</h1>
+    <p>Your account is signed in. Submit accurate information about an emergency or community concern. Reports are linked to your resident account.</p>
+  </section>
+  <section class="home-content" id="homeContent">
+    <article class="home-card">
+      <h2>Submit an Emergency Report</h2>
+      <p>Report flooding, drainage concerns, medical emergencies, fires, road accidents, and other incidents.</p>
+      <button id="reportFloodBtn" type="button">Create a Report</button>
+    </article>
+    <article class="home-card my-reports-card">
+      <h2>Recent Reports</h2>
+      <p>Open this section to view the latest emergency reports submitted from your account.</p>
+      <button id="toggleRecentReportsBtn" type="button" class="recent-reports-toggle" aria-expanded="false" aria-controls="recentReportsPanel">View Recent Reports</button>
+      <section id="recentReportsPanel" class="recent-reports-panel" hidden>
+        <div class="reports-toolbar">
+          <span id="myReportsCount" class="reports-count">Your submitted reports</span>
+          <button id="refreshReportsBtn" class="secondary-btn" type="button">Refresh</button>
+        </div>
+        <p id="myReportsMessage" class="form-message" role="status" aria-live="polite">Click the button to load your reports.</p>
+        <div id="myReportsList" class="my-reports-list"></div>
+      </section>
+    </article>
+  </section>
+
+  <section id="reportForm" class="form-section" hidden>
+    <article class="home-card form-card">
+      <h2>Emergency Report Form</h2>
+      <p class="form-intro">Please provide as much accurate information as possible.</p>
+      <form id="floodReportForm">
+        <label for="reporterName">1. Full Name</label>
+        <input id="reporterName" type="text" maxlength="120" autocomplete="name" placeholder="Enter your full name" required>
+
+        <label for="contactNumber">2. Contact Number</label>
+        <input id="contactNumber" type="tel" inputmode="numeric" pattern="[0-9]{1,11}" maxlength="11" autocomplete="tel" placeholder="Enter your contact number" aria-describedby="contactNumberHint" required>
+
+        <label for="reportType">3. Report Category</label>
+        <select id="reportType" required>
+          <option value="">Select a category</option>
+          <option>Flood Report</option>
+          <option>Drainage</option>
+          <option>Medical Emergency</option>
+          <option>Ambulance Request</option>
+          <option>Fire Emergency</option>
+          <option>Electrical Emergency</option>
+          <option>Violence and Public Safety</option>
+          <option>Road Accident</option>
+          <option>Other</option>
+        </select>
+
+        <label for="specificReport">4. Specific Report</label>
+        <select id="specificReport" required>
+          <option value="" selected disabled>Select a specific report</option>
+        </select>
+        <p class="field-note">Choose one report from the list for the category selected above.</p>
+
+        <label for="reportLocation">5. Incident Location</label>
+        <input id="reportLocation" type="text" maxlength="240" placeholder="Enter the exact location or nearby landmark" required>
+
+        <label for="reportDescription">6. Incident Description</label>
+        <textarea id="reportDescription" rows="5" maxlength="3000" placeholder="Explain what happened and any important details" required></textarea>
+
+        <div id="injuryQuestion" class="conditional-field">
+          <label for="isInjured">7. Is anyone injured?</label>
+          <select id="isInjured">
+            <option value="">Please select</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option>
+          </select>
+        </div>
+
+        <div id="ambulanceQuestion" class="conditional-field">
+          <label for="ambulanceNeeded">8. Is an ambulance needed?</label>
+          <select id="ambulanceNeeded">
+            <option value="">Please select</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option>
+          </select>
+        </div>
+
+        <label for="proofImage">9. Photo Evidence (Optional)</label>
+        <input type="file" id="proofImage" accept="image/*">
+        <p class="field-note">Attach a clear photo if it is safe to do so.</p>
+
+        <div class="form-actions">
+          <button type="submit" id="submitReportBtn">Submit Report</button>
+          <button type="button" id="cancelReportBtn" class="secondary-btn">Cancel</button>
+        </div>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </article>
+  </section>
+  <footer><p>Barangay Emergency Report System</p><p>Resident Reporting Portal</p></footer>
+</main>
+</body>
+</html>

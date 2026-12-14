@@ -1,0 +1,642 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f6fb;
+    color: #243447;
+    min-height: 100vh;
+}
+
+/* LOGIN PAGE */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #e5f3ff, #f5f9ff);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 60, 120, 0.10);
+    text-align: center;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    font-size: 48px;
+}
+
+.logo h1 {
+    color: #0879c9;
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.logo p {
+    color: #718096;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.welcome-text h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome-text p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.auth-description {
+    margin: 35px 0 25px;
+}
+
+.auth-description h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.auth-description p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 14px;
+    background: white;
+    border: 1px solid #d6dce5;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.google-btn img {
+    width: 21px;
+    height: 21px;
+}
+
+.google-btn:hover {
+    background: #f5f9ff;
+    border-color: #0879c9;
+}
+
+.google-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.auth-message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #d14343;
+}
+
+.terms {
+    margin-top: 28px;
+    color: #9aa6b2;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* RESIDENT HOMEPAGE */
+
+.home-container {
+    min-height: 100vh;
+}
+
+.home-header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0879c9;
+}
+
+.header-logo span {
+    font-size: 27px;
+}
+
+.header-logo h2 {
+    font-size: 22px;
+}
+
+.logout-btn {
+    background: #fceaea;
+    color: #cf4141;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.resident-welcome {
+    background: linear-gradient(120deg, #0879c9, #07549a);
+    color: white;
+    padding: 65px 7%;
+}
+
+.resident-welcome h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.resident-welcome p {
+    max-width: 550px;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.home-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.home-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.home-card h2 {
+    color: #0879c9;
+    margin-bottom: 15px;
+}
+
+.home-card p {
+    color: #718096;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.home-card button {
+    background: #0879c9;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.home-card button:hover {
+    background: #07549a;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8795a5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    .auth-card {
+        padding: 32px 22px;
+    }
+
+    .home-content {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    .resident-welcome {
+        padding: 45px 25px;
+    }
+
+    .resident-welcome h1 {
+        font-size: 26px;
+    }
+
+    .home-header {
+        padding: 16px 20px;
+    }
+
+    .header-logo h2 {
+        font-size: 18px;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ================================
+   FLOOD REPORT FORM DESIGN
+================================ */
+
+#reportForm .home-card {
+    max-width: 650px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+#reportForm h2 {
+    color: #0879c9;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+#floodReportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#floodReportForm label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+}
+
+#floodReportForm input:not([type="file"]),
+#floodReportForm select,
+#floodReportForm textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+#floodReportForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#floodReportForm input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+}
+
+#floodReportForm button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #087dcc;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#floodReportForm button:hover {
+    background: #0565a8;
+}
+
+#floodReportForm #cancelReportBtn {
+    background: #777;
+}
+
+#floodReportForm #cancelReportBtn:hover {
+    background: #555;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    #reportForm .home-card {
+        width: 95%;
+        padding: 20px;
+    }
+}
+#reportForm {
+    width: 100%;
+    max-width: 440px;
+    margin: 80px auto;
+    box-sizing: border-box;
+}
+
+#reportForm form {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    #reportForm {
+        max-width: 95%;
+        margin: 30px auto;
+    }
+}
+/* FIX: center the flood report section instead of using the homepage grid */
+#reportForm.home-content {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 40px auto;
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+
+#reportForm .home-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+#reportForm #floodReportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    #reportForm.home-content {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    #reportForm .home-card {
+        padding: 20px;
+    }
+}
+
+
+/* Reporter details added to the mobile flood report form */
+#floodReportForm input,
+#floodReportForm select,
+#floodReportForm textarea {
+    min-height: 46px;
+}
+
+#floodReportForm input:focus,
+#floodReportForm select:focus,
+#floodReportForm textarea:focus {
+    outline: 2px solid rgba(8, 121, 201, 0.25);
+    border-color: #0879c9;
+}
+
+@media (max-width: 600px) {
+    #reportForm .home-card {
+        width: 100%;
+        padding: 18px;
+    }
+
+    #floodReportForm label {
+        margin-top: 6px;
+    }
+
+    #floodReportForm input,
+    #floodReportForm select,
+    #floodReportForm textarea {
+        font-size: 16px;
+    }
+}
+
+
+/* Separate flood and drainage reporting cards/forms */
+#drainageReportFormSection .home-card > p {
+    color: #718096;
+    margin: 8px 0 20px;
+    line-height: 1.5;
+}
+
+#drainageReportForm,
+#floodReportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#drainageReportForm input,
+#drainageReportForm select,
+#drainageReportForm textarea,
+#floodReportForm input,
+#floodReportForm select,
+#floodReportForm textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#drainageReportForm textarea,
+#floodReportForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#drainageReportForm label,
+#floodReportForm label {
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+#drainageReportForm button,
+#floodReportForm button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    #drainageReportFormSection,
+    #reportForm {
+        padding: 12px;
+    }
+
+    #drainageReportFormSection .home-card,
+    #reportForm .home-card {
+        width: 100%;
+        padding: 18px;
+    }
+}
+
+
+#drainageReportForm input[type="file"] {
+    min-height: 44px;
+    padding: 9px;
+    background: #fff;
+    color: #172033;
+}
+
+
+/* Demo guest login option */
+.guest-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+}
+.guest-divider::before,
+.guest-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e2e8f0;
+}
+.guest-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #0879c9;
+    border-radius: 9px;
+    background: #eaf5ff;
+    color: #075b98;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.guest-btn:hover { background: #dceeff; }
+.guest-btn:disabled { opacity: .6; cursor: wait; }
+.guest-note {
+    margin-top: 8px;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+
+/* Emergency report form refresh */
+.header-actions { display:flex; align-items:center; gap:18px; color:#526579; font-size:14px; }
+.home-content { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.form-section { width:100%; padding:32px 18px; }
+.form-card { max-width:720px; width:100%; margin:0 auto; }
+.form-intro { color:#718096; margin:-8px 0 18px; }
+#floodReportForm { display:flex; flex-direction:column; gap:9px; }
+#floodReportForm label { display:block; margin-top:8px; color:#334155; font-weight:600; }
+#floodReportForm input:not([type=file]), #floodReportForm select,
+#floodReportForm textarea {
+  width:100%; min-height:46px; padding:12px 13px; border:1px solid #cbd5e1;
+  border-radius:8px; background:#fff; color:#243447; font-size:16px;
+}
+#floodReportForm textarea { min-height:115px; resize:vertical; }
+#floodReportForm input[type=file] { width:100%; padding:10px 0; }
+#floodReportForm input:focus, #floodReportForm select:focus, #floodReportForm textarea:focus {
+  outline:2px solid rgba(8,121,201,.2); border-color:#0879c9;
+}
+.conditional-field[hidden] { display:none !important; }
+.field-note { color:#718096; font-size:12px; margin-top:-5px; }
+.form-actions { display:flex; gap:10px; margin-top:14px; }
+.form-actions button, #backToHomeBtn { border:0; border-radius:8px; padding:13px 20px; cursor:pointer; font-weight:700; }
+#submitReportBtn { background:#0879c9; color:#fff; flex:1; }
+#submitReportBtn:disabled { opacity:.65; cursor:wait; }
+.secondary-btn { background:#64748b; color:#fff; }
+.form-message { color:#b42318; font-size:13px; margin-top:8px; }
+.requests-section { max-width:900px; margin:32px auto; padding:26px; background:#fff; border-radius:14px; box-shadow:0 4px 18px rgba(0,0,0,.05); }
+.requests-section h2 { color:#0879c9; margin-bottom:12px; }
+.report-card { border:1px solid #dce5ef; border-radius:10px; padding:17px; margin:14px 0; background:#f8fafc; }
+.report-card h3 { color:#0879c9; margin-bottom:10px; }
+.report-card p { margin:7px 0; color:#475569; }
+.report-card small { display:block; color:#64748b; margin-top:10px; }
+.report-card a { display:inline-block; margin-top:10px; color:#0879c9; }
+@media(max-width:650px) {
+  .home-content { grid-template-columns:1fr; }
+  .header-actions { gap:8px; font-size:12px; }
+  .header-logo h2 { font-size:16px; }
+  .form-actions { flex-direction:column; }
+  .requests-section { margin:18px 12px; padding:18px; }
+}
+
+
+/* Resident email/password and Google authentication */
+.auth-container { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px; background:linear-gradient(135deg,#eaf3f8,#f7fafc); }
+.auth-card { width:min(100%,430px); background:#fff; border-radius:18px; padding:30px; box-shadow:0 14px 45px rgba(20,55,75,.14); }
+.auth-brand { font-size:34px; text-align:center; margin-bottom:8px; }
+.auth-card h1 { text-align:center; margin:0 0 8px; color:#17394b; }
+.auth-subtitle { text-align:center; color:#647785; margin:0 0 24px; }
+.auth-card label { display:block; margin:14px 0 6px; font-weight:600; color:#314b5b; }
+.auth-card input { width:100%; box-sizing:border-box; border:1px solid #ccd7df; border-radius:8px; padding:13px 12px; font:inherit; }
+.auth-card button { cursor:pointer; }
+#authSubmitBtn,.google-auth-btn { width:100%; border-radius:8px; padding:13px; margin-top:16px; font-weight:700; }
+.google-auth-btn { background:#fff; color:#334b5b; border:1px solid #ccd7df; }
+.google-auth-btn span { font-weight:800; color:#4285f4; margin-right:8px; }
+.auth-links { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.auth-links button { border:0; background:transparent; color:#2477a8; padding:4px 0; }
+.auth-privacy-note { font-size:12px; color:#71818c; line-height:1.5; margin:20px 0 0; }
+#authMessage[data-state="error"] { color:#b42318; }
+#authMessage[data-state="success"] { color:#167647; }
+.auth-container[hidden],#homePage[hidden] { display:none !important; }
+@media(max-width:480px) { .auth-card { padding:23px 19px; } }
+
+
+/* Resident dashboard: My Reports */
+.my-reports-card { min-width: 0; }
+.reports-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; }
+.reports-count { color:#64748b; font-size:13px; font-weight:600; }
+.my-reports-card .secondary-btn { padding:9px 14px; background:#e8f1f8; color:#07549a; }
+.my-reports-list { display:flex; flex-direction:column; gap:12px; }
+.my-reports-list .report-card { margin:0; background:#f8fafc; }
+.report-status { display:inline-block; padding:5px 10px; border-radius:999px; background:#e0f2fe; color:#075985; font-size:12px; font-weight:700; }
+.report-card details { margin-top:12px; color:#475569; }
+.report-card summary { cursor:pointer; color:#0879c9; font-weight:600; }
+.report-card details p { overflow-wrap:anywhere; }
+.report-card a { overflow-wrap:anywhere; }
+@media(max-width:650px) { .reports-toolbar { align-items:flex-start; flex-direction:column; } }
+
+
+/* Recent Reports: show details only after the resident clicks the button */
+.recent-reports-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #0879c9;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.recent-reports-toggle:hover { background: #0565a8; }
+.recent-reports-panel { margin-top: 18px; }
+.recent-reports-panel[hidden] { display: none !important; }
+.recent-reports-panel .reports-toolbar { margin-top: 0; }
